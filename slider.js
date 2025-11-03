@@ -42,6 +42,7 @@
     const btnPrev = root.querySelector('[data-prev]');
     const btnNext = root.querySelector('[data-next]');
     const dotsWrap = root.querySelector('[data-dots]');
+    const swipeArea = root.querySelector('.projects__grid');
 
     let index = 0;
 
@@ -56,6 +57,7 @@
     });
 
     function syncUnderline() {
+        if (!tabs.length) return;
         const active = tabs[index];
         const rect = active.getBoundingClientRect();
         const base = tabsWrap.getBoundingClientRect();
@@ -65,18 +67,15 @@
 
     function render() {
         const s = SLIDES[index];
-
         tabs.forEach((t, i) => {
             t.classList.toggle('projects__tab--active', i === index);
             t.setAttribute('aria-selected', String(i === index));
         });
         dots.forEach((d, i) => d.setAttribute('aria-selected', String(i === index)));
-
         cityEl.innerHTML = s.city;
         areaEl.textContent = s.area;
         timeEl.textContent = s.time;
         costEl.textContent = s.cost;
-
         imgEl.style.opacity = '0';
         const tmp = new Image();
         tmp.onload = () => {
@@ -87,8 +86,7 @@
             });
         };
         tmp.src = s.image;
-
-        syncUnderline();
+        if (tabs.length) syncUnderline();
     }
 
     function goTo(i) {
@@ -108,6 +106,51 @@
     });
     window.addEventListener('resize', syncUnderline);
     window.addEventListener('load', syncUnderline);
+
+    (() => {
+        let sx = 0, sy = 0, dx = 0, dy = 0, active = false;
+        const THRESH = 48;
+        const onDown = (e) => {
+            if (e.pointerType === 'mouse' && e.button !== 0) return;
+            active = true;
+            dx = dy = 0;
+            sx = e.clientX;
+            sy = e.clientY;
+            swipeArea.setPointerCapture?.(e.pointerId);
+        };
+        const onMove = (e) => {
+            if (!active) return;
+            dx = e.clientX - sx;
+            dy = e.clientY - sy;
+            if (Math.abs(dx) > Math.abs(dy) * 1.2) e.preventDefault?.();
+        };
+        const onUp = () => {
+            if (!active) return;
+            if (Math.abs(dx) > THRESH && Math.abs(dx) > Math.abs(dy)) {
+                if (dx < 0) next(); else prev();
+            }
+            active = false;
+            dx = dy = 0;
+        };
+        if (window.PointerEvent) {
+            swipeArea.addEventListener('pointerdown', onDown, {passive: false});
+            swipeArea.addEventListener('pointermove', onMove, {passive: false});
+            swipeArea.addEventListener('pointerup', onUp);
+            swipeArea.addEventListener('pointercancel', onUp);
+            swipeArea.addEventListener('pointerleave', onUp);
+        } else {
+            swipeArea.addEventListener('touchstart', (e) => {
+                const t = e.changedTouches[0];
+                onDown({clientX: t.clientX, clientY: t.clientY, pointerType: 'touch'});
+            }, {passive: true});
+            swipeArea.addEventListener('touchmove', (e) => {
+                const t = e.changedTouches[0];
+                onMove({clientX: t.clientX, clientY: t.clientY, preventDefault: () => e.preventDefault()});
+            }, {passive: false});
+            swipeArea.addEventListener('touchend', () => onUp());
+            swipeArea.addEventListener('touchcancel', () => onUp());
+        }
+    })();
 
     render();
 })();
