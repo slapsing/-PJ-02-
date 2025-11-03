@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <title>slider</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400&family=Yeseva+One&display=swap"
+          rel="stylesheet">
+    <link rel="stylesheet" href="slider.css"/>
+</head>
+<body class="page">
+<main class="projects">
+    <div class="projects__wrap">
+        <div class="projects__tabs" role="tablist" aria-label="Projects">
+            <button class="projects__tab projects__tab--active" type="button" role="tab" aria-selected="true"
+                    data-tab="0">
+                Rostov-on-Don, Admiral
+            </button>
+            <button class="projects__tab" type="button" role="tab" aria-selected="false" data-tab="1">
+                Sochi Thieves
+            </button>
+            <button class="projects__tab" type="button" role="tab" aria-selected="false" data-tab="2">
+                Rostov-on-Don Patriotic
+            </button>
+            <span class="projects__tab-underline" aria-hidden="true"></span>
+        </div>
+
+        <section class="projects__grid">
+            <div class="projects__left">
+                <h2 class="projects__title">
+                    <span>Completed</span>
+                    <span>projects</span>
+                    <span class="projects__title-accent" aria-hidden="true"></span>
+                </h2>
+
+                <p class="projects__lead">
+                    Only a small part of the work performed by our company is presented on the site.
+                    For 14 years on in the construction market we have made happy more than 1000 families
+                </p>
+
+                <dl class="projects__facts">
+                    <div class="projects__fact">
+                        <dt class="projects__fact-term">City:</dt>
+                        <dd class="projects__fact-value" data-city>Rostov-on-Don<br>LCD admiral</dd>
+                    </div>
+                    <div class="projects__fact">
+                        <dt class="projects__fact-term">Apartment area:</dt>
+                        <dd class="projects__fact-value" data-area>81 m2</dd>
+                    </div>
+                    <div class="projects__fact">
+                        <dt class="projects__fact-term">Repair time:</dt>
+                        <dd class="projects__fact-value" data-time>3.5 months</dd>
+                    </div>
+                    <div class="projects__fact">
+                        <dt class="projects__fact-term">Repair cost:</dt>
+                        <dd class="projects__fact-value" data-cost>Upon request</dd>
+                    </div>
+                </dl>
+
+                <div class="projects__controls">
+                    <button class="projects__arrow projects__arrow--prev" type="button" aria-label="Previous" data-prev>
+                        <svg class="projects__icon" width="56" height="14" viewBox="0 0 56 14" aria-hidden="true">
+                            <line x1="0.5" y1="7" x2="41" y2="7" stroke="currentColor" stroke-width="1.34"
+                                  stroke-linecap="butt"/>
+                            <path d="M41 4.5 L49 7 L41 9.5" fill="none" stroke="currentColor" stroke-width="1.34"
+                                  stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+
+                    <div class="projects__dots" data-dots></div>
+
+                    <button class="projects__arrow projects__arrow--next" type="button" aria-label="Next" data-next>
+                        <svg class="projects__icon" width="56" height="14" viewBox="0 0 56 14" aria-hidden="true">
+                            <line x1="0.5" y1="7" x2="41" y2="7" stroke="currentColor" stroke-width="1.34"
+                                  stroke-linecap="butt"/>
+                            <path d="M41 4.5 L49 7 L41 9.5" fill="none" stroke="currentColor" stroke-width="1.34"
+                                  stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="projects__right">
+                <figure class="projects__frame">
+                    <img class="projects__image" src="img/image 1.png" alt="" data-image width="679" height="482"/>
+                </figure>
+            </div>
+        </section>
+    </div>
+</main>
+
+<script src="slider.js"></script>
+</body>
+</html>
